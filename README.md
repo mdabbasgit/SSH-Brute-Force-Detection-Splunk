@@ -19,17 +19,15 @@ I built this project to understand how a SOC analyst investigates repeated authe
 
 Both virtual machines were connected through a VMware host-only network. Nmap confirmed OpenSSH running on TCP port 22.
 
-```mermaid
-flowchart TD
-    A[Kali Linux] --> B[Metasploitable 2]
-    B --> C[SSH Authentication Logs]
-    C --> D[Manual Log Export]
-    D --> E[Splunk SIEM]
-    D --> F[Python Monitor]
-    E --> G[SOC Dashboard]
-    F --> H[Security Alerts]
-    H --> I[alerts.log]
-```
+![SSH Detection Lab Architecture](./lab-architecture.png)
+
+*Lab architecture showing manual log export, Splunk analysis and Python-based alerting.*
+
+### SSH service identification
+
+![Nmap SSH Service Identification](./nmap-scan.png)
+
+Nmap confirmed OpenSSH 4.7p1 running on TCP port 22 within the isolated virtual lab.
 
 ## Detection rule
 
@@ -68,6 +66,17 @@ IP: 192.168.20.128
 Attempts: 6
 Window: 2026-12-08 05:55:00
 ```
+### Positive detection test
+
+![Python Automated Alert](./python-alert.png)
+
+Six synthetic authentication failures triggered an alert. Subsequent monitoring cycles did not generate duplicate alerts during the same session.
+
+### Negative detection test
+
+![Python Negative Detection Test](./python-negative-test.png)
+
+Four genuine SSH authentication failures remained below the configured detection threshold.
 
 ## Run locally
 
